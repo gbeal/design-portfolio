@@ -109,23 +109,41 @@
       bottom: var(--space-6);
       right: var(--space-6);
       z-index: var(--z-toast);
-      width: 3rem;
-      height: 3rem;
-      border-radius: var(--radius-full);
-      background: var(--surface-raised);
-      border: 1px solid var(--border-default);
-      box-shadow: var(--shadow-lg);
       display: flex;
       align-items: center;
-      justify-content: center;
+      gap: var(--space-2);
+      height: 3rem;
+      padding-inline: var(--space-4);
+      border-radius: var(--radius-full);
+      background: var(--surface-raised);
+      border: 1.5px solid var(--color-signal);
+      box-shadow: var(--shadow-lg), var(--shadow-glow);
       font-size: 1.25rem;
+      font-family: inherit;
       cursor: pointer;
       transition: all var(--duration-normal) var(--ease-out);
+      animation: toggle-attract 1.6s var(--ease-out) 1.2s 2;
+    }
+
+    .theme-toggle-label {
+      font-size: var(--text-sm);
+      font-weight: var(--weight-semi);
+      color: var(--color-ink);
+      white-space: nowrap;
     }
 
     .theme-toggle:hover {
-      transform: scale(1.1);
-      box-shadow: var(--shadow-xl);
+      transform: scale(1.05);
+      box-shadow: var(--shadow-xl), var(--shadow-glow);
+    }
+
+    @keyframes toggle-attract {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.08); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .theme-toggle { animation: none; }
     }
 
     .demo-input-row {
@@ -172,6 +190,7 @@
   <!-- Theme Toggle -->
   <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" data-tooltip="Toggle theme">
     <span id="theme-icon">🌙</span>
+    <span class="theme-toggle-label" id="theme-label">Dark mode</span>
   </button>
 
   <!-- Navigation -->
@@ -551,9 +570,11 @@
     function toggleTheme() {
       const html = document.documentElement;
       const icon = document.getElementById('theme-icon');
+      const label = document.getElementById('theme-label');
       const isDark = html.getAttribute('data-theme') === 'dark';
       html.setAttribute('data-theme', isDark ? 'light' : 'dark');
       icon.textContent = isDark ? '🌙' : '☀️';
+      label.textContent = isDark ? 'Dark mode' : 'Light mode';
     }
 
     // Smooth scroll for nav links
