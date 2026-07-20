@@ -1,0 +1,184 @@
+/* ============================================================
+   GREG'S DESIGN SYSTEM — "North Atlantic"
+   A refined, modern system inspired by coastal precision
+   and technical craft. Clean geometry meets organic warmth.
+   ============================================================ */
+
+/* ── COLOR TOKENS ─────────────────────────────────────────── */
+:root {
+  /* ─ Palette: Deep Sea ─ */
+  --color-ink:          #0B1215;
+  --color-ink-soft:     #1E2A30;
+  --color-ink-muted:    #3A4D56;
+
+  /* ─ Palette: Fog ─ */
+  --color-fog-100:      #F7F8F9;
+  --color-fog-200:      #EEF0F2;
+  --color-fog-300:      #DDE1E5;
+  --color-fog-400:      #B8C0C8;
+
+  /* ─ Palette: Signal ─ */
+  --color-signal:       #2E7D6F;
+  --color-signal-light: #3A9E8C;
+  --color-signal-glow:  rgba(46, 125, 111, 0.12);
+  --color-signal-vivid: #22D9A6;
+
+  /* ─ Palette: Warmth (accent) ─ */
+  --color-warmth:       #C87941;
+  --color-warmth-light: #E09A62;
+  --color-warmth-glow:  rgba(200, 121, 65, 0.10);
+
+  /* ─ Palette: Danger / Warning / Success ─ */
+  --color-danger:       #C0392B;
+  --color-danger-soft:  rgba(192, 57, 43, 0.08);
+  --color-warning:      #D4A017;
+  --color-warning-soft: rgba(212, 160, 23, 0.08);
+  --color-success:      #27AE60;
+  --color-success-soft: rgba(39, 174, 96, 0.08);
+
+  /* ─ Surfaces ─ */
+  --surface-ground:     #FAFBFC;
+  --surface-raised:     #FFFFFF;
+  --surface-overlay:    rgba(255, 255, 255, 0.92);
+  --surface-sunken:     #F0F2F4;
+  --surface-code:       #0E1419;
+
+  /* ─ Borders ─ */
+  --border-default:     #E2E6EA;
+  --border-subtle:      #EEF0F2;
+  --border-strong:      #B8C0C8;
+  --border-focus:       var(--color-signal);
+
+  /* ─ Shadows ─ */
+  --shadow-xs:   0 1px 2px rgba(11, 18, 21, 0.04);
+  --shadow-sm:   0 1px 3px rgba(11, 18, 21, 0.06), 0 1px 2px rgba(11, 18, 21, 0.04);
+  --shadow-md:   0 4px 12px rgba(11, 18, 21, 0.07), 0 1px 4px rgba(11, 18, 21, 0.04);
+  --shadow-lg:   0 12px 32px rgba(11, 18, 21, 0.09), 0 4px 12px rgba(11, 18, 21, 0.05);
+  --shadow-xl:   0 20px 48px rgba(11, 18, 21, 0.12), 0 8px 20px rgba(11, 18, 21, 0.06);
+  --shadow-glow: 0 0 0 3px var(--color-signal-glow), 0 0 16px rgba(46, 125, 111, 0.08);
+
+  /* ── TYPOGRAPHY ────────────────────────────────────────── */
+  /* Display: DM Serif Display — editorial, sharp serifs */
+  --font-display:  'DM Serif Display', 'Georgia', serif;
+  /* Heading: Outfit — geometric, modern, slightly warm */
+  --font-heading:  'Outfit', 'Avenir', sans-serif;
+  /* Body: Source Sans 3 — workhorse, excellent readability */
+  --font-body:     'Source Sans 3', 'Segoe UI', sans-serif;
+  /* Mono: JetBrains Mono — built for code */
+  --font-mono:     'JetBrains Mono', 'Fira Code', monospace;
+
+  /* ─ Type Scale (modular, ratio ~1.25) ─ */
+  --text-xs:    0.75rem;     /* 12px */
+  --text-sm:    0.875rem;    /* 14px */
+  --text-base:  1rem;        /* 16px */
+  --text-md:    1.125rem;    /* 18px */
+  --text-lg:    1.25rem;     /* 20px */
+  --text-xl:    1.5rem;      /* 24px */
+  --text-2xl:   1.875rem;    /* 30px */
+  --text-3xl:   2.25rem;     /* 36px */
+  --text-4xl:   3rem;        /* 48px */
+  --text-5xl:   3.75rem;     /* 60px */
+  --text-6xl:   4.5rem;      /* 72px */
+
+  /* ─ Line Heights ─ */
+  --leading-none:    1;
+  --leading-tight:   1.2;
+  --leading-snug:    1.35;
+  --leading-normal:  1.6;
+  --leading-relaxed: 1.75;
+
+  /* ─ Letter Spacing ─ */
+  --tracking-tight:  -0.02em;
+  --tracking-normal: 0;
+  --tracking-wide:   0.04em;
+  --tracking-wider:  0.08em;
+  --tracking-caps:   0.12em;
+
+  /* ─ Font Weights ─ */
+  --weight-normal:   400;
+  --weight-medium:   500;
+  --weight-semi:     600;
+  --weight-bold:     700;
+
+  /* ── SPACING ───────────────────────────────────────────── */
+  --space-1:   0.25rem;   /* 4px  */
+  --space-2:   0.5rem;    /* 8px  */
+  --space-3:   0.75rem;   /* 12px */
+  --space-4:   1rem;      /* 16px */
+  --space-5:   1.25rem;   /* 20px */
+  --space-6:   1.5rem;    /* 24px */
+  --space-8:   2rem;      /* 32px */
+  --space-10:  2.5rem;    /* 40px */
+  --space-12:  3rem;      /* 48px */
+  --space-16:  4rem;      /* 64px */
+  --space-20:  5rem;      /* 80px */
+  --space-24:  6rem;      /* 96px */
+  --space-32:  8rem;      /* 128px */
+
+  /* ── RADII ─────────────────────────────────────────────── */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-2xl:  24px;
+  --radius-full: 9999px;
+
+  /* ── TRANSITIONS ───────────────────────────────────────── */
+  --ease-out:     cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out:  cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring:  cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast:   120ms;
+  --duration-normal: 200ms;
+  --duration-slow:   400ms;
+  --duration-reveal: 700ms;
+
+  /* ── LAYOUT ────────────────────────────────────────────── */
+  --content-width:     72rem;    /* 1152px */
+  --content-narrow:    48rem;    /* 768px  */
+  --content-wide:      90rem;    /* 1440px */
+  --sidebar-width:     18rem;    /* 288px  */
+  --header-height:     4rem;     /* 64px   */
+
+  /* ── Z-INDEX ───────────────────────────────────────────── */
+  --z-base:     0;
+  --z-raised:   10;
+  --z-dropdown: 100;
+  --z-sticky:   200;
+  --z-overlay:  300;
+  --z-modal:    400;
+  --z-toast:    500;
+}
+
+/* ══════════════════════════════════════════════════════════
+   DARK THEME
+   ══════════════════════════════════════════════════════════ */
+[data-theme="dark"] {
+  --color-ink:          #E8ECF0;
+  --color-ink-soft:     #C0CAD2;
+  --color-ink-muted:    #7A8D98;
+
+  --color-signal:       #3A9E8C;
+  --color-signal-light: #4EC4AE;
+  --color-signal-glow:  rgba(58, 158, 140, 0.16);
+  --color-signal-vivid: #22D9A6;
+
+  --color-warmth:       #E09A62;
+  --color-warmth-glow:  rgba(224, 154, 98, 0.12);
+
+  --surface-ground:     #0E1419;
+  --surface-raised:     #151E24;
+  --surface-overlay:    rgba(21, 30, 36, 0.94);
+  --surface-sunken:     #0A0F13;
+  --surface-code:       #0A0F13;
+
+  --border-default:     #1E2E38;
+  --border-subtle:      #162028;
+  --border-strong:      #2A3E4A;
+
+  --shadow-xs:   0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-sm:   0 1px 3px rgba(0, 0, 0, 0.3), 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md:   0 4px 12px rgba(0, 0, 0, 0.3), 0 1px 4px rgba(0, 0, 0, 0.2);
+  --shadow-lg:   0 12px 32px rgba(0, 0, 0, 0.35), 0 4px 12px rgba(0, 0, 0, 0.2);
+  --shadow-xl:   0 20px 48px rgba(0, 0, 0, 0.4), 0 8px 20px rgba(0, 0, 0, 0.25);
+  --shadow-glow: 0 0 0 3px var(--color-signal-glow), 0 0 24px rgba(58, 158, 140, 0.12);
+}

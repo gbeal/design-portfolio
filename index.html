@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design Portfolio</title>
+<style>
+  :root {
+    color-scheme: light dark;
+    --chrome-bg: #f4f4f5;
+    --chrome-border: #d4d4d8;
+    --chrome-text: #27272a;
+    --chrome-text-muted: #71717a;
+    --chrome-accent: #18181b;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --chrome-bg: #18181b;
+      --chrome-border: #3f3f46;
+      --chrome-text: #f4f4f5;
+      --chrome-text-muted: #a1a1aa;
+      --chrome-accent: #f4f4f5;
+    }
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+  }
+
+  header {
+    background: var(--chrome-bg);
+    border-bottom: 1px solid var(--chrome-border);
+    padding: 0.75rem 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .title {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--chrome-text);
+    white-space: nowrap;
+  }
+
+  nav {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .tab {
+    appearance: none;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    padding: 0.4rem 0.85rem;
+    font-size: 0.85rem;
+    color: var(--chrome-text-muted);
+    cursor: pointer;
+    font-family: inherit;
+  }
+
+  .tab:hover {
+    border-color: var(--chrome-border);
+    color: var(--chrome-text);
+  }
+
+  .tab[aria-selected="true"] {
+    background: var(--chrome-accent);
+    color: var(--chrome-bg);
+  }
+
+  .frame-wrap {
+    flex: 1;
+    min-height: 0;
+  }
+
+  iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+</style>
+</head>
+<body>
+  <header>
+    <span class="title">Design Portfolio</span>
+    <nav id="tabs">
+      <button class="tab" data-src="sebago/demo/index.html" aria-selected="true">Sebago</button>
+      <button class="tab" data-src="penobscot/demo/index.html">Penobscot</button>
+      <button class="tab" data-src="north-atlantic/showcase.html">North Atlantic</button>
+    </nav>
+  </header>
+  <div class="frame-wrap">
+    <iframe id="frame" src="sebago/demo/index.html" title="Design preview"></iframe>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const frame = document.getElementById('frame');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.setAttribute('aria-selected', 'false'));
+        tab.setAttribute('aria-selected', 'true');
+        frame.src = tab.dataset.src;
+      });
+    });
+  </script>
+</body>
+</html>

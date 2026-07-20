@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>North Atlantic — Design System Showcase</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Outfit:wght@300;400;500;600;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Design System -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/utilities.css">
+
+  <style>
+    /* Showcase-specific styles */
+    .showcase-section {
+      padding: var(--space-12) 0;
+    }
+
+    .showcase-section + .showcase-section {
+      border-top: 1px solid var(--border-default);
+    }
+
+    .showcase-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+      align-items: flex-start;
+    }
+
+    .color-swatch {
+      width: 5rem;
+      height: 5rem;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-default);
+      position: relative;
+    }
+
+    .color-swatch-wide {
+      width: 100%;
+      height: 3.5rem;
+      border-radius: var(--radius-md);
+      display: flex;
+      align-items: center;
+      padding-left: var(--space-4);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .type-specimen {
+      padding: var(--space-4) 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .type-specimen:last-child {
+      border-bottom: none;
+    }
+
+    .type-meta {
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-ink-muted);
+      margin-top: var(--space-1);
+    }
+
+    .hero-section {
+      padding: var(--space-24) 0 var(--space-16);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-section::before {
+      content: '';
+      position: absolute;
+      top: -40%;
+      right: -10%;
+      width: 50vw;
+      height: 50vw;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--color-signal-glow) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-section::after {
+      content: '';
+      position: absolute;
+      bottom: -20%;
+      left: -5%;
+      width: 30vw;
+      height: 30vw;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--color-warmth-glow) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+    }
+
+    .theme-toggle {
+      position: fixed;
+      bottom: var(--space-6);
+      right: var(--space-6);
+      z-index: var(--z-toast);
+      width: 3rem;
+      height: 3rem;
+      border-radius: var(--radius-full);
+      background: var(--surface-raised);
+      border: 1px solid var(--border-default);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      cursor: pointer;
+      transition: all var(--duration-normal) var(--ease-out);
+    }
+
+    .theme-toggle:hover {
+      transform: scale(1.1);
+      box-shadow: var(--shadow-xl);
+    }
+
+    .demo-input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-4);
+    }
+
+    @media (max-width: 768px) {
+      .demo-input-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .spacing-bar {
+      background: var(--color-signal-glow);
+      border: 1px solid var(--color-signal);
+      border-radius: var(--radius-sm);
+      height: 2rem;
+      display: flex;
+      align-items: center;
+      padding-left: var(--space-2);
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-signal);
+    }
+
+    .shadow-demo {
+      width: 100%;
+      height: 4rem;
+      background: var(--surface-raised);
+      border-radius: var(--radius-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--color-ink-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Theme Toggle -->
+  <button class="theme-toggle" onclick="toggleTheme()" aria-label="Toggle dark mode" data-tooltip="Toggle theme">
+    <span id="theme-icon">🌙</span>
+  </button>
+
+  <!-- Navigation -->
+  <header class="nav-header">
+    <a class="nav-brand" href="#">North Atlantic</a>
+    <nav>
+      <ul class="nav-links">
+        <li><a class="nav-link nav-link-active" href="#colors">Colors</a></li>
+        <li><a class="nav-link" href="#typography">Type</a></li>
+        <li><a class="nav-link" href="#components">Components</a></li>
+        <li><a class="nav-link hide-mobile" href="#layout">Layout</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <div class="hero-section">
+    <div class="container hero-content">
+      <p class="text-label mb-4 fade-in">Design System v1.0</p>
+      <h1 class="text-display slide-up" style="max-width: 14ch;">North Atlantic</h1>
+      <p class="text-lead mt-6 slide-up" style="animation-delay: 80ms;">
+        A refined design system for modern web projects. Clean geometry, organic warmth, and precise engineering — inspired by the coast.
+      </p>
+      <div class="flex gap-4 mt-8 slide-up" style="animation-delay: 160ms;">
+        <button class="btn btn-primary btn-lg">Get Started</button>
+        <button class="btn btn-secondary btn-lg">Documentation</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+
+    <!-- ═══ COLORS ═══ -->
+    <section class="showcase-section" id="colors">
+      <h2 class="h2 mb-8">Color System</h2>
+
+      <h4 class="h5 mb-4">Ink (Text)</h4>
+      <div class="stack-3 mb-8" style="max-width: 28rem;">
+        <div class="color-swatch-wide" style="background: var(--color-ink); color: #fff;">--color-ink</div>
+        <div class="color-swatch-wide" style="background: var(--color-ink-soft); color: #fff;">--color-ink-soft</div>
+        <div class="color-swatch-wide" style="background: var(--color-ink-muted); color: #fff;">--color-ink-muted</div>
+      </div>
+
+      <h4 class="h5 mb-4">Signal (Primary)</h4>
+      <div class="showcase-grid mb-8">
+        <div>
+          <div class="color-swatch" style="background: var(--color-signal);"></div>
+          <p class="text-mono text-xs mt-2">signal</p>
+        </div>
+        <div>
+          <div class="color-swatch" style="background: var(--color-signal-light);"></div>
+          <p class="text-mono text-xs mt-2">signal-light</p>
+        </div>
+        <div>
+          <div class="color-swatch" style="background: var(--color-signal-vivid);"></div>
+          <p class="text-mono text-xs mt-2">signal-vivid</p>
+        </div>
+        <div>
+          <div class="color-swatch" style="background: var(--color-signal-glow); border-color: var(--color-signal);"></div>
+          <p class="text-mono text-xs mt-2">signal-glow</p>
+        </div>
+      </div>
+
+      <h4 class="h5 mb-4">Warmth (Accent)</h4>
+      <div class="showcase-grid mb-8">
+        <div>
+          <div class="color-swatch" style="background: var(--color-warmth);"></div>
+          <p class="text-mono text-xs mt-2">warmth</p>
+        </div>
+        <div>
+          <div class="color-swatch" style="background: var(--color-warmth-light);"></div>
+          <p class="text-mono text-xs mt-2">warmth-light</p>
+        </div>
+      </div>
+
+      <h4 class="h5 mb-4">Status</h4>
+      <div class="showcase-grid mb-8">
+        <div>
+          <div class="color-swatch" style="background: var(--color-success);"></div>
+          <p class="text-mono text-xs mt-2">success</p>
+        </div>
+        <div>
+          <div class="color-swatch" style="background: var(--color-warning);"></div>
+          <p class="text-mono text-xs mt-2">warning</p>
+        </div>
+        <div>
+          <div class="color-swatch" style="background: var(--color-danger);"></div>
+          <p class="text-mono text-xs mt-2">danger</p>
+        </div>
+      </div>
+
+      <h4 class="h5 mb-4">Surfaces</h4>
+      <div class="stack-3" style="max-width: 28rem;">
+        <div class="color-swatch-wide" style="background: var(--surface-ground);">--surface-ground</div>
+        <div class="color-swatch-wide" style="background: var(--surface-sunken);">--surface-sunken</div>
+        <div class="color-swatch-wide" style="background: var(--surface-raised);">--surface-raised</div>
+        <div class="color-swatch-wide" style="background: var(--surface-code); color: #CBD5E1;">--surface-code</div>
+      </div>
+    </section>
+
+    <!-- ═══ TYPOGRAPHY ═══ -->
+    <section class="showcase-section" id="typography">
+      <h2 class="h2 mb-8">Typography</h2>
+
+      <div class="stack-2 mb-10">
+        <div class="type-specimen">
+          <p class="text-display">Display — DM Serif Display</p>
+          <p class="type-meta">font-family: var(--font-display) · 60px · weight 400</p>
+        </div>
+        <div class="type-specimen">
+          <h1>Heading 1 — Outfit Bold</h1>
+          <p class="type-meta">font-family: var(--font-heading) · 48px · weight 700</p>
+        </div>
+        <div class="type-specimen">
+          <h2>Heading 2 — Outfit Semibold</h2>
+          <p class="type-meta">font-family: var(--font-heading) · 36px · weight 600</p>
+        </div>
+        <div class="type-specimen">
+          <h3>Heading 3 — Outfit Semibold</h3>
+          <p class="type-meta">font-family: var(--font-heading) · 30px · weight 600</p>
+        </div>
+        <div class="type-specimen">
+          <h4>Heading 4 — Outfit Medium</h4>
+          <p class="type-meta">font-family: var(--font-heading) · 24px · weight 500</p>
+        </div>
+        <div class="type-specimen">
+          <h6>OVERLINE LABEL — OUTFIT SEMI</h6>
+          <p class="type-meta">font-family: var(--font-heading) · 16px · weight 600 · uppercase · tracking 0.12em</p>
+        </div>
+        <div class="type-specimen">
+          <p class="text-lead">Lead text — Source Sans 3, 20px, for introductory paragraphs and subtitles that need prominence without competing with headlines.</p>
+          <p class="type-meta">font-family: var(--font-body) · 20px · weight 400 · muted</p>
+        </div>
+        <div class="type-specimen">
+          <p>Body text — Source Sans 3 at 16px. Optimized for extended reading with generous line height and careful weight distribution. This is the workhorse of the system.</p>
+          <p class="type-meta">font-family: var(--font-body) · 16px · weight 400</p>
+        </div>
+        <div class="type-specimen">
+          <p class="text-mono">Monospace — JetBrains Mono 500</p>
+          <p class="type-meta">font-family: var(--font-mono) · 0.9em · weight 500</p>
+        </div>
+      </div>
+
+      <h4 class="h4 mb-4">Prose Block</h4>
+      <div class="prose">
+        <p>The <strong>.prose</strong> class provides automatic vertical rhythm for long-form content. Headings get extra top margin, paragraphs flow naturally, and inline code like <code>var(--color-signal)</code> is styled with subtle background treatment.</p>
+        <blockquote>Blockquotes receive a signal-colored left border and softer text treatment for visual distinction.</blockquote>
+        <p>Lists, horizontal rules, and code blocks are all handled — making it easy to render markdown or CMS content with consistent, readable typography.</p>
+      </div>
+    </section>
+
+    <!-- ═══ COMPONENTS ═══ -->
+    <section class="showcase-section" id="components">
+      <h2 class="h2 mb-8">Components</h2>
+
+      <!-- Buttons -->
+      <h4 class="h4 mb-4">Buttons</h4>
+      <div class="showcase-grid mb-4">
+        <button class="btn btn-primary">Primary</button>
+        <button class="btn btn-secondary">Secondary</button>
+        <button class="btn btn-ghost">Ghost</button>
+        <button class="btn btn-accent">Accent</button>
+        <button class="btn btn-danger">Danger</button>
+      </div>
+      <div class="showcase-grid mb-8">
+        <button class="btn btn-primary btn-sm">Small</button>
+        <button class="btn btn-primary">Default</button>
+        <button class="btn btn-primary btn-lg">Large</button>
+      </div>
+
+      <!-- Badges -->
+      <h4 class="h4 mb-4">Badges</h4>
+      <div class="showcase-grid mb-8">
+        <span class="badge">Default</span>
+        <span class="badge badge-signal badge-dot">Active</span>
+        <span class="badge badge-warmth">Featured</span>
+        <span class="badge badge-success badge-dot">Deployed</span>
+        <span class="badge badge-warning badge-dot">Pending</span>
+        <span class="badge badge-danger badge-dot">Failed</span>
+      </div>
+
+      <!-- Cards -->
+      <h4 class="h4 mb-4">Cards</h4>
+      <div class="grid grid-3 gap-6 mb-8 stagger">
+        <div class="card card-interactive slide-up">
+          <div class="card-header">
+            <h3 class="card-title">API Gateway</h3>
+            <span class="badge badge-success badge-dot">Healthy</span>
+          </div>
+          <div class="card-body">
+            <p class="text-sm text-muted">Routes traffic to microservices with rate limiting, authentication, and circuit breaking.</p>
+          </div>
+          <div class="card-footer">
+            <button class="btn btn-ghost btn-sm">Details</button>
+            <button class="btn btn-primary btn-sm">Configure</button>
+          </div>
+        </div>
+
+        <div class="card card-featured card-interactive slide-up">
+          <div class="card-header">
+            <h3 class="card-title">Event Bus</h3>
+            <span class="badge badge-signal badge-dot">Primary</span>
+          </div>
+          <div class="card-body">
+            <p class="text-sm text-muted">Distributed event streaming backbone. Handles 12k events/sec with at-least-once delivery guarantees.</p>
+          </div>
+          <div class="card-footer">
+            <button class="btn btn-ghost btn-sm">Details</button>
+            <button class="btn btn-primary btn-sm">Configure</button>
+          </div>
+        </div>
+
+        <div class="card card-interactive slide-up">
+          <div class="card-header">
+            <h3 class="card-title">Cache Layer</h3>
+            <span class="badge badge-warning badge-dot">Degraded</span>
+          </div>
+          <div class="card-body">
+            <p class="text-sm text-muted">Redis cluster with read replicas. Hit ratio at 94.2% — below 96% threshold. Investigating cold keys.</p>
+          </div>
+          <div class="card-footer">
+            <button class="btn btn-ghost btn-sm">Details</button>
+            <button class="btn btn-primary btn-sm">Configure</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Inputs -->
+      <h4 class="h4 mb-4">Form Inputs</h4>
+      <div class="card mb-8" style="max-width: 36rem;">
+        <div class="stack-4">
+          <div class="demo-input-row">
+            <div class="input-group">
+              <label class="input-label">First Name</label>
+              <input class="input" type="text" placeholder="Greg">
+            </div>
+            <div class="input-group">
+              <label class="input-label">Last Name</label>
+              <input class="input" type="text" placeholder="Smith">
+            </div>
+          </div>
+          <div class="input-group">
+            <label class="input-label">Email</label>
+            <input class="input" type="email" placeholder="greg@example.com">
+            <span class="input-hint">We'll use this for deployment notifications.</span>
+          </div>
+          <div class="input-group">
+            <label class="input-label">Environment</label>
+            <select class="input">
+              <option>Production</option>
+              <option>Staging</option>
+              <option>Development</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label class="input-label">Notes</label>
+            <textarea class="input" placeholder="Deployment notes..."></textarea>
+          </div>
+          <div class="input-group">
+            <label class="input-label">Connection String (error state)</label>
+            <input class="input input-error" type="text" value="invalid://connection">
+            <span class="input-error-text">Invalid connection string format.</span>
+          </div>
+          <div class="flex justify-end gap-3">
+            <button class="btn btn-ghost">Cancel</button>
+            <button class="btn btn-primary">Deploy</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Alerts -->
+      <h4 class="h4 mb-4">Alerts</h4>
+      <div class="stack-3 mb-8" style="max-width: 36rem;">
+        <div class="alert alert-info">ℹ️ &nbsp;Deployment queued — estimated start in 2 minutes.</div>
+        <div class="alert alert-success">✓ &nbsp;All 847 tests passing. Build artifacts uploaded.</div>
+        <div class="alert alert-warning">⚠ &nbsp;Rate limit at 82% of threshold. Consider scaling.</div>
+        <div class="alert alert-danger">✕ &nbsp;Build failed on step 3/7. See logs for stack trace.</div>
+      </div>
+
+      <!-- Table -->
+      <h4 class="h4 mb-4">Table</h4>
+      <div class="table-wrapper mb-8">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Service</th>
+              <th>Region</th>
+              <th>Status</th>
+              <th>Latency (p99)</th>
+              <th>Last Deploy</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td style="font-weight: var(--weight-medium); color: var(--color-ink);">api-gateway</td>
+              <td>us-east-1</td>
+              <td><span class="badge badge-success badge-dot">Healthy</span></td>
+              <td class="text-mono">42ms</td>
+              <td>2 hours ago</td>
+            </tr>
+            <tr>
+              <td style="font-weight: var(--weight-medium); color: var(--color-ink);">auth-service</td>
+              <td>us-east-1</td>
+              <td><span class="badge badge-success badge-dot">Healthy</span></td>
+              <td class="text-mono">18ms</td>
+              <td>1 day ago</td>
+            </tr>
+            <tr>
+              <td style="font-weight: var(--weight-medium); color: var(--color-ink);">event-processor</td>
+              <td>eu-west-1</td>
+              <td><span class="badge badge-warning badge-dot">Degraded</span></td>
+              <td class="text-mono">210ms</td>
+              <td>3 days ago</td>
+            </tr>
+            <tr>
+              <td style="font-weight: var(--weight-medium); color: var(--color-ink);">notification-svc</td>
+              <td>us-west-2</td>
+              <td><span class="badge badge-danger badge-dot">Down</span></td>
+              <td class="text-mono">—</td>
+              <td>5 hours ago</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Avatars -->
+      <h4 class="h4 mb-4">Avatars</h4>
+      <div class="showcase-grid mb-8">
+        <div class="avatar avatar-sm">G</div>
+        <div class="avatar avatar-md">GS</div>
+        <div class="avatar avatar-lg">GS</div>
+        <div class="avatar avatar-xl" style="background: var(--color-signal); color: #fff;">G</div>
+      </div>
+    </section>
+
+    <!-- ═══ LAYOUT ═══ -->
+    <section class="showcase-section" id="layout">
+      <h2 class="h2 mb-8">Layout & Spacing</h2>
+
+      <h4 class="h4 mb-4">Spacing Scale</h4>
+      <div class="stack-2 mb-8" style="max-width: 32rem;">
+        <div class="spacing-bar" style="width: calc(4px + 6rem);">--space-1 (4px)</div>
+        <div class="spacing-bar" style="width: calc(8px + 6rem);">--space-2 (8px)</div>
+        <div class="spacing-bar" style="width: calc(16px + 6rem);">--space-4 (16px)</div>
+        <div class="spacing-bar" style="width: calc(32px + 6rem);">--space-8 (32px)</div>
+        <div class="spacing-bar" style="width: calc(64px + 6rem);">--space-16 (64px)</div>
+        <div class="spacing-bar" style="width: calc(128px + 6rem);">--space-32 (128px)</div>
+      </div>
+
+      <h4 class="h4 mb-4">Shadow Elevation</h4>
+      <div class="stack-4 mb-8" style="max-width: 32rem;">
+        <div class="shadow-demo" style="box-shadow: var(--shadow-xs);">shadow-xs</div>
+        <div class="shadow-demo" style="box-shadow: var(--shadow-sm);">shadow-sm</div>
+        <div class="shadow-demo" style="box-shadow: var(--shadow-md);">shadow-md</div>
+        <div class="shadow-demo" style="box-shadow: var(--shadow-lg);">shadow-lg</div>
+        <div class="shadow-demo" style="box-shadow: var(--shadow-xl);">shadow-xl</div>
+        <div class="shadow-demo" style="box-shadow: var(--shadow-glow);">shadow-glow</div>
+      </div>
+
+      <h4 class="h4 mb-4">Responsive Grid</h4>
+      <div class="grid grid-auto gap-4 mb-8">
+        <div class="card p-4 text-center"><p class="text-sm text-muted">Auto-fit cell</p></div>
+        <div class="card p-4 text-center"><p class="text-sm text-muted">Auto-fit cell</p></div>
+        <div class="card p-4 text-center"><p class="text-sm text-muted">Auto-fit cell</p></div>
+        <div class="card p-4 text-center"><p class="text-sm text-muted">Auto-fit cell</p></div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="py-12 border-top text-center">
+      <p class="text-sm text-muted">North Atlantic Design System v1.0 — Built for production</p>
+    </footer>
+
+  </main>
+
+  <script>
+    function toggleTheme() {
+      const html = document.documentElement;
+      const icon = document.getElementById('theme-icon');
+      const isDark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+      icon.textContent = isDark ? '🌙' : '☀️';
+    }
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('.nav-link[href^="#"]').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        // Update active state
+        document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('nav-link-active'));
+        link.classList.add('nav-link-active');
+      });
+    });
+  </script>
+
+</body>
+</html>
